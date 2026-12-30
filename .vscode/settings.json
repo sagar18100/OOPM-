@@ -1,0 +1,8 @@
+{
+    "workbench.editor.showIcons": true,
+    "workbench.editor.showTabs": "single",
+    "workbench.editor.editorActionsLocation": "default",
+    "code-runner.showRunIconInEditorTitleMenu": false,
+    "code-runner.showStopIconInEditorTitleMenu": false,
+    "C_Cpp.errorSquiggles": "disabled"
+}

@@ -2,67 +2,20 @@
 #include <string>
 using namespace std;
 
-class AirConditioner {
+class Student {
 public:
-    void turnOn() const {
-        cout << "AC is on" << endl;
-    }
-};
-
-class Vehicle {                       // common parent
-protected:
-    string brand;
-    string model;
-
-public:
-    Vehicle(const string& brand, const string& model)
-        : brand(brand), model(model) {}
-
-    void showDetails() const {
-        cout << "Brand: " << brand << ", Model: " << model << endl;
-    }
-
-    void stop() const {
-        cout << "Gradually press the brake" << endl;
-    }
-};
-
-class Car : public Vehicle {          // child 1
-private:
-    AirConditioner ac;                // composition: Car HAS-A AC
-
-public:
-    Car(const string& brand, const string& model)
-        : Vehicle(brand, model) {}
-
-    void start() const {
-        cout << "Insert the key and turn it" << endl;
-    }
-
-    void useAC() const {
-        ac.turnOn();
-    }
-};
-
-class Bike : public Vehicle {         // child 2: now it is hierarchical
-public:
-    Bike(const string& brand, const string& model)
-        : Vehicle(brand, model) {}
-
-    void start() const {
-        cout << "Kick or press self-start" << endl;
-    }
+    string name;
+    int marks;
 };
 
 int main() {
-    Car car("BMW", "699+");
-    car.start();
-    car.useAC();
-    car.showDetails();
-    car.stop();
+    Student s[3];
+    for (int i = 0; i < 3; i++)
+        cin >> s[i].name >> s[i].marks;
 
-    Bike bike("Hero", "Splendor");
-    bike.start();
-    bike.showDetails();
-    bike.stop();
+    int top = 0;
+    for (int i = 1; i < 3; i++)
+        if (s[i].marks > s[top].marks) top = i;
+
+    cout << "Topper: " << s[top].name;
 }
